@@ -359,6 +359,7 @@ AVERAGE('supply_chain_cleaned'[Reorder_Point])
 Use the validated Python-derived forecast error fields or equivalent row-level DAX calculations to calculate MAE and WAPE. Ensure the denominator for WAPE is total actual units sold, not the average actual value.
 Dashboard Preview
 The report contains three pages. Add the exported Power BI screenshots to the Dashboard/screenshots/ folder using the filenames below so the images render in GitHub.
+
 Page 1 — Supply Chain Performance Overview
 
 [Open Page 1 screenshot](https://github.com/Ameesha3/Supply-Chain-Business-Operations-Intelligence/blob/main/Supply%20Chain%20Performance%20Overview.png)
@@ -366,13 +367,18 @@ Page 1 — Supply Chain Performance Overview
 Page 2 — Inventory & Warehouse Analysis
 
 [Open Page 2 screenshot](https://github.com/Ameesha3/Supply-Chain-Business-Operations-Intelligence/blob/main/Inventory%20%26%20Warehouse%20anlaysis.png)
+
 Page 3 — Demand, Supplier and Product Analysis
+
 
 [Open Page 3 screenshot](https://github.com/Ameesha3/Supply-Chain-Business-Operations-Intelligence/blob/main/Demand%20suppiler%20and%20perform%20analysis.png)
 
 Repository Structure
+
 Recommended structure (change the names to match the files actually present in your GitHub repository):
+
 Supply-Chain-Analytics/
+
 │
 ├── README.md
 │
