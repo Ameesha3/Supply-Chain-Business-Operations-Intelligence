@@ -362,12 +362,14 @@ The report contains three pages. Add the exported Power BI screenshots to the Da
 Page 1 — Supply Chain Performance Overview
 
 [Open Page 1 screenshot](https://github.com/Ameesha3/Supply-Chain-Business-Operations-Intelligence/blob/main/Supply%20Chain%20Performance%20Overview.png)
+
 Page 2 — Inventory & Warehouse Analysis
 
 [Open Page 2 screenshot](https://github.com/Ameesha3/Supply-Chain-Business-Operations-Intelligence/blob/main/Inventory%20%26%20Warehouse%20anlaysis.png)
 Page 3 — Demand, Supplier and Product Analysis
 
 [Open Page 3 screenshot](https://github.com/Ameesha3/Supply-Chain-Business-Operations-Intelligence/blob/main/Demand%20suppiler%20and%20perform%20analysis.png)
+
 Repository Structure
 Recommended structure (change the names to match the files actually present in your GitHub repository):
 Supply-Chain-Analytics/
