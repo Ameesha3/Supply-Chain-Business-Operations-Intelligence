@@ -329,33 +329,98 @@ Forecast WAPE %	Sum of absolute forecast errors divided by sum of actual units s
 Average Supplier Lead Time	Average of Supplier_Lead_Time_Days
 
 
-Core DAX Measures
-The following examples illustrate the main Power BI calculations. Adjust table and column names if your model uses different names.
+## Core DAX Measures
+
+The following DAX measures are used in the Power BI dashboard to calculate key supply chain performance indicators.
+
+> **Note:** The examples use the table name `supply_chain_cleaned`. If your Power BI model uses a different table or column name, update the references accordingly.
+
+### 1. Revenue and Sales Measures
+
+**Total Revenue**
+```dax
 Total Revenue =
 SUMX(
     'supply_chain_cleaned',
     'supply_chain_cleaned'[Units_Sold] *
     'supply_chain_cleaned'[Unit_Price]
 )
+```
+
+**Total Units Sold**
+```dax
 Total Units Sold =
 SUM('supply_chain_cleaned'[Units_Sold])
+```
+
+### 2. Cost and Profitability Measures
+
+**Estimated Product Cost**
+```dax
 Estimated Product Cost =
 SUMX(
     'supply_chain_cleaned',
     'supply_chain_cleaned'[Units_Sold] *
     'supply_chain_cleaned'[Unit_Cost]
 )
+```
+
+**Estimated Gross Profit**
+```dax
 Estimated Gross Profit =
 [Total Revenue] - [Estimated Product Cost]
+```
+
+**Gross Margin %**
+```dax
 Gross Margin % =
 DIVIDE(
     [Estimated Gross Profit],
-    [Total Revenue]
+    [Total Revenue],
+    0
 )
+```
+
+### 3. Inventory Measures
+
+**Average Inventory**
+```dax
 Average Inventory =
 AVERAGE('supply_chain_cleaned'[Inventory_Level])
+```
+
+**Average Reorder Point**
+```dax
 Average Reorder Point =
 AVERAGE('supply_chain_cleaned'[Reorder_Point])
+```
+
+### 4. Forecast Accuracy Measures
+
+Forecast accuracy is evaluated by comparing actual demand (`Units_Sold`) with the supplied demand forecast (`Demand_Forecast`).
+
+The calculations use the validated row-level forecast error fields created during Python analysis, or equivalent DAX calculations.
+
+**Mean Absolute Error (MAE)**
+```dax
+Forecast MAE =
+AVERAGE('supply_chain_cleaned'[Absolute_Forecast_Error])
+```
+
+**Weighted Absolute Percentage Error (WAPE)**
+```dax
+Forecast WAPE % =
+DIVIDE(
+    SUM('supply_chain_cleaned'[Absolute_Forecast_Error]),
+    SUM('supply_chain_cleaned'[Units_Sold]),
+    0
+) * 100
+```
+
+> **Important:** Replace `Absolute_Forecast_Error` with the exact column name in your dataset if it differs. WAPE uses total actual units sold as its denominator, not average actual demand.
+
+---
+
 Use the validated Python-derived forecast error fields or equivalent row-level DAX calculations to calculate MAE and WAPE. Ensure the denominator for WAPE is total actual units sold, not the average actual value.
 Dashboard Preview
 The report contains three pages. Add the exported Power BI screenshots to the Dashboard/screenshots/ folder using the filenames below so the images render in GitHub.
