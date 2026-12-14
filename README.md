@@ -1,6 +1,8 @@
-Supply Chain Analytics | Python & Power BI
-An end-to-end supply chain analytics project focused on demand patterns, inventory monitoring, warehouse performance, supplier lead times, product profitability, and forecast accuracy using Python and Power BI.
 
+Supply Chain Analytics using Python and Power BI 
+Inventory Monitoring, Demand Forecasting Evaluation, Warehouse Performance, Supplier Lead-Time and Product Profitability Analysis. 
+
+Suggested topics: python, power-bi, supply-chain-analytics, data-analysis, business-intelligence, pandas, data-visualization.
 The project transforms daily SKU–warehouse records into operational metrics, interactive dashboards, and evidence-based business recommendations.
 Project Overview
 This project analyzes one year of supply chain data covering product demand, inventory levels, reorder thresholds, supplier lead times, order quantities, pricing, promotions, and demand forecasts.
@@ -300,33 +302,54 @@ Business Insight:
 Business Implication: Promotion periods are associated with higher average units sold per record in the observed data. The business could investigate promotion performance further by comparing product mix, region, timing, and margin.
 
 Limitation: This is a descriptive comparison, not proof that promotions caused higher sales. The dataset does not provide discount percentages, promotion costs, or a controlled comparison.
+
 Business Recommendations
 The following are proposed actions based on the observed patterns. They are recommendations for further investigation, not claims that a business intervention has already been implemented.
+
 Area	Evidence from Analysis	Recommended Action
-Product prioritization	SKU_38 leads the reported revenue and estimated gross-profit lists	Monitor availability and sales trends for SKU_38; review its margin and demand profile
-Margin management	SKU_39 has the highest margin percentage within the reported top-10 gross-profit list	Investigate whether its margin profile can be maintained while monitoring demand
-Regional performance	North leads revenue; East leads units sold	Compare product mix and price realization across regions
+
+Product prioritization	SKU_38 leads the reported revenue and estimated gross-profit lists	Monitor availability and sales trends for SKU_38; review its margin and demand profile.
+
+Margin management	SKU_39 has the highest margin percentage within the reported top-10 gross-profit list	Investigate whether its margin profile can be maintained while monitoring demand.
+
+Regional performance	North leads revenue; East leads units sold	Compare product mix and price realization across regions.
+
 Warehouse monitoring	WH_2 has the highest average inventory	Review inventory allocation against sales and reorder exposure before concluding excess stock
-Reorder monitoring	WH_5–SKU_18 has the highest threshold exposure	Review its reorder parameters and replenishment history
-Forecast monitoring	Overall WAPE is 11.87%	Track forecast error by SKU and month; investigate persistent high-error items
-Supplier planning	SUP_4 has the highest average recorded lead time	Review lead-time assumptions and obtain delivery-performance data
-Promotion evaluation	Promotion records show higher average units sold per record	Evaluate promotions using margin, discount, cost, and comparable product-period data
+Reorder monitoring	WH_5–SKU_18 has the highest threshold exposure	Review its reorder parameters and replenishment history.
+
+Forecast monitoring	Overall WAPE is 11.87%	Track forecast error by SKU and month; investigate persistent high-error items.
+
+Supplier planning	SUP_4 has the highest average recorded lead time	Review lead-time assumptions and obtain delivery-performance data.
+
+Promotion evaluation	Promotion records show higher average units sold per record	Evaluate promotions using margin, discount, cost, and comparable product-period data.
 
 
-KPI Definitions
-The following definitions describe the principal measures used in the report.
+
+KPI Definitions  
+
+The following definitions describe the principal measures used in the report.  
 KPI	Definition
-Total Revenue	Sum of Units_Sold × Unit_Price
-Total Units Sold	Sum of Units_Sold
-Estimated Product Cost	Sum of Units_Sold × Unit_Cost
-Estimated Gross Profit	Total Revenue minus estimated product cost
-Gross Margin %	Estimated Gross Profit divided by Total Revenue
-Average Inventory	Average of recorded Inventory_Level observations
-Average Reorder Point	Average of recorded Reorder_Point observations
-Threshold Exposure %	Observations at or below reorder point divided by observed SKU–warehouse dates
-Forecast MAE	Mean absolute difference between forecast and actual units sold
-Forecast WAPE %	Sum of absolute forecast errors divided by sum of actual units sold
-Average Supplier Lead Time	Average of Supplier_Lead_Time_Days
+ ** Total Revenue	Sum of Units_Sold × Unit_Price ** 
+ 
+ ** Total Units Sold	Sum of Units_Sold **
+ 
+ ** Estimated Product Cost	Sum of Units_Sold × Unit_Cost ** 
+ 
+ ** Estimated Gross Profit	Total Revenue minus estimated product cost ** 
+ 
+** Gross Margin %	Estimated Gross Profit divided by Total Revenue **
+
+** Average Inventory	Average of recorded Inventory_Level observations **
+
+ ** Average Reorder Point	Average of recorded Reorder_Point observations ** 
+ 
+ ** Threshold Exposure %	Observations at or below reorder point divided by observed SKU–warehouse dates **
+ 
+ ** Forecast MAE	Mean absolute difference between forecast and actual units sold **
+ 
+ ** Forecast WAPE %	Sum of absolute forecast errors divided by sum of actual units sold **
+ 
+ ** Average Supplier Lead Time	Average of Supplier_Lead_Time_Days ** 
 
 
 ## Core DAX Measures
@@ -444,28 +467,24 @@ Recommended structure (change the names to match the files actually present in y
 
 Supply-Chain-Analytics/
 
+│ 
+├── README.md 
+│ 
+├── Python/  
+│   └── Supply_chain_data_profiling.ipynb  
 │
-├── README.md
+├── Data/  
+│   └── supply_chain_cleaned.csv  
+│ 
+├── PowerBI/  
+│   └── Supply_Chain_Dashboard.pbix  
 │
-├── Python/
-│   └── Supply_chain_data_profiling.ipynb
+├── Dashboard/   
 │
-├── Data/
-│   └── supply_chain_cleaned.csv
+├── docs/  
+│   └── business_insights.md  
 │
-├── PowerBI/
-│   └── Supply_Chain_Dashboard.pbix
-│
-├── Dashboard/
-│   └── screenshots/
-│       ├── page-1-overview.png
-│       ├── page-2-inventory-warehouse.png
-│       └── page-3-demand-supplier-product.png
-│
-├── docs/
-│   └── business_insights.md
-│
-└── requirements.txt
+
 Do not commit multiple copies of the same prepared dataset or temporary exports. If the source dataset has licensing or redistribution restrictions, document how to obtain it rather than uploading it.
 Data Quality, Assumptions & Limitations
 A reliable project should make clear what the data can and cannot support.
